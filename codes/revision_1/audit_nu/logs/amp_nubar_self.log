@@ -1,0 +1,8 @@
+  Using CG function space of degree 2
+[   34.8s] nu constant 0.269415237
+[   34.8s] mu 4.01-116.38 GPa
+[  145.9s] state dofs 12867732, slip dofs 64042
+[  145.9s] slip |max| = 0.07469 m/yr
+[  355.6s] assembled
+[ 1596.1s] solved
+[ 1596.3s] done; max |u| = 0.02252 m/yr

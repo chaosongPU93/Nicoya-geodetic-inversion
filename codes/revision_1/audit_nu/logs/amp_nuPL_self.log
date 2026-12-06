@@ -1,0 +1,8 @@
+  Using CG function space of degree 2
+[   68.0s] nu field (powerlaw, clipped): 0.0500 to 0.3524
+[   68.0s] mu 4.01-116.38 GPa
+[  178.5s] state dofs 12867732, slip dofs 64042
+[  178.5s] slip |max| = 0.07411 m/yr
+[  390.5s] assembled
+[ 1582.0s] solved
+[ 1582.1s] done; max |u| = 0.02254 m/yr

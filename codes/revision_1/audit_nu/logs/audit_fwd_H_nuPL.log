@@ -1,0 +1,7 @@
+[   34.7s] nu field (powerlaw, clipped): 0.0500 to 0.3524
+[   34.7s] mu homogeneous 40 GPa
+[  145.7s] state dofs 12867732, slip dofs 64042
+[  145.7s] slip |max| = 0.07474 m/yr
+[  373.3s] assembled
+[ 1547.4s] solved
+[ 1547.6s] done; max |u| = 0.02250 m/yr

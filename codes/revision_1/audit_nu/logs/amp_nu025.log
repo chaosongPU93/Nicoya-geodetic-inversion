@@ -1,0 +1,9 @@
+[    0.0s | peak RSS    0.2 GB] variant amp_nu025, threads 8
+  Using CG function space of degree 2
+[   36.8s | peak RSS    0.3 GB] nu constant 0.25
+[   36.8s | peak RSS    0.3 GB] mu 4.01-116.38 GPa
+[  157.7s | peak RSS   25.0 GB] state dofs 12867732, slip dofs 64042
+[  157.8s | peak RSS   25.0 GB] slip |max| = 0.07430 m/yr
+[  384.2s | peak RSS   41.7 GB] assembled
+[ 1818.2s | peak RSS  257.0 GB] solved
+[ 1818.3s | peak RSS  257.0 GB] done; max |u| = 0.02255 m/yr

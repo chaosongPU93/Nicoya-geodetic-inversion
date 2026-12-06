@@ -1,0 +1,7 @@
+[    0.3s] nu constant 0.269415237
+[    0.3s] mu homogeneous 40 GPa
+[  112.7s] state dofs 12867732, slip dofs 64042
+[  112.7s] slip |max| = 0.07474 m/yr
+[  507.0s] assembled
+[ 1697.3s] solved
+[ 1697.4s] done; max |u| = 0.02235 m/yr

@@ -5277,6 +5277,168 @@ def scale_shear_modulus_by_1d(mu_func, vel1d, den1d, contrast_factor, min_mu=Non
     return mu_scaled
 
 
+def build_poisson_ratio_hull(vel3d, vel1d, V, nu_base=0.25, contrast_factor=1.0, side='right', verbose=True,
+                             scaling='anomaly', clip=None):
+    """
+    Build a spatially variable Poisson's ratio field from the 3D Vp/Vs model, as an
+    anomaly relative to the 1D reference, added on top of a constant baseline.
+
+    For each DOF at depth z:
+        r(x)      = Vp/Vs from 3D model inside convex hull, 1D value outside
+        nu(r)     = (r^2 - 2) / (2 (r^2 - 1))
+      scaling='anomaly' (default):
+        nu_new(x) = nu_base + contrast_factor * (nu(r(x)) - nu(r_1d(z)))
+      scaling='powerlaw' (amplify Vp/Vs relative to 1D, nu_base unused):
+        r_new(x)  = r_1d(z) * (r(x) / r_1d(z))^contrast_factor
+        nu_new(x) = nu(r_new(x))
+      clip=(lo, hi) clips nu_new to [lo, hi] afterwards (None = no clipping).
+
+    The convex hull and 3D interpolation mirror process_velocity_models_hull()
+    (same Delaunay hull on the same 3D points, LinearNDInterpolator inside the
+    hull, NaN -> 1D value). The 1D reference uses the step-function lookup
+    (get_layered_1d_value), consistent with scale_shear_modulus_by_1d().
+    Outside the hull nu_new == nu_base exactly ('anomaly'), or nu(r_1d) ('powerlaw').
+
+    Parameters
+    ----------
+    vel3d : pd.DataFrame
+        3D velocity model with columns: x, y, z (m), vs (km/s), vp_vs_ratio
+    vel1d : pd.DataFrame
+        1D velocity model with columns: z (m), vp_vs_ratio
+    V : dolfin.FunctionSpace
+        Scalar CG space to build nu on (pass the shear-modulus space so the
+        two fields share the DOF layout).
+    nu_base : float, default=0.25
+        Constant Poisson's ratio the anomaly is added to.
+    contrast_factor : float, default=1.0
+        Amplification factor for the nu anomaly ('anomaly') or the exponent on
+        r/r_1d ('powerlaw'); 1.0 = no change.
+    scaling : str, default='anomaly'
+        'anomaly' or 'powerlaw', see above.
+    clip : tuple or None, default=None
+        (lo, hi) bounds for the final nu; number of clipped DOFs is printed.
+
+    Returns
+    -------
+    nu_function : dolfin.Function
+        Poisson's ratio field on mesh (dimensionless)
+    vpvs_function : dolfin.Function
+        Vp/Vs field on mesh used to compute nu (unamplified for 'anomaly',
+        amplified r_new for 'powerlaw')
+    """
+    from scipy.spatial import Delaunay
+    from scipy.interpolate import LinearNDInterpolator
+
+    def nu_of_r(r):
+        return (r**2 - 2.) / (2.*(r**2 - 1.))
+
+    if verbose:
+        print("=" * 70)
+        print("Poisson's Ratio Processing (Convex Hull Method)")
+        print("=" * 70)
+
+    # Step 1: Clean the data - same subset as process_velocity_models_hull, plus vp_vs_ratio
+    vel3d_clean = vel3d.dropna(subset=['x', 'y', 'z', 'vs']).copy()
+    n_hull_pts = len(vel3d_clean)
+    vel3d_clean = vel3d_clean.dropna(subset=['vp_vs_ratio'])
+    if len(vel3d_clean) != n_hull_pts:
+        raise ValueError("NaN vp_vs_ratio in 3D model: hull would differ from the shear-modulus hull")
+    vel1d_clean = vel1d.dropna(subset=['z', 'vp_vs_ratio']).copy()
+    vel1d_clean = vel1d_clean.sort_values('z', ascending=False).reset_index(drop=True)
+
+    if verbose:
+        print(f"\nStep 1: Data cleaning")
+        print(f"  3D model: {len(vel3d_clean)} points")
+        print(f"  1D Vp/Vs: {len(vel1d_clean)} layers")
+
+    # Step 2: Build Delaunay triangulation (convex hull) from 3D data points
+    hull = Delaunay(vel3d_clean[['x', 'y', 'z']].values)
+
+    # Step 3: 1D Vp/Vs at all DOFs (background and reference)
+    V_coords = V.tabulate_dof_coordinates()
+    n_dofs = len(V_coords)
+    r_1d_at_dofs = get_layered_1d_value(
+        V_coords[:, 2],
+        vel1d_clean['z'].values,
+        vel1d_clean['vp_vs_ratio'].values,
+        side=side
+    )
+    r_at_dofs = r_1d_at_dofs.copy()
+
+    # Step 4: Override with 3D interpolated Vp/Vs inside convex hull
+    inside_3d_dofs = hull.find_simplex(V_coords) >= 0
+    n_inside_dofs = np.sum(inside_3d_dofs)
+    if verbose:
+        print(f"\nStep 4: Classify DOFs using convex hull")
+        print(f"  Function space has {n_dofs} DOFs")
+        print(f"  DOFs inside convex hull: {n_inside_dofs} ({100*n_inside_dofs/n_dofs:.1f}%)")
+
+    if n_inside_dofs > 0:
+        interp_r = LinearNDInterpolator(hull, vel3d_clean['vp_vs_ratio'].values)
+        r_3d = interp_r(V_coords[inside_3d_dofs])
+        nan_mask = np.isnan(r_3d)
+        if np.sum(nan_mask) > 0:
+            if verbose:
+                print(f"  Warning: {np.sum(nan_mask)} NaN values inside hull, retain 1D values")
+            r_3d[nan_mask] = r_1d_at_dofs[inside_3d_dofs][nan_mask]
+        r_at_dofs[inside_3d_dofs] = r_3d
+
+    # Step 5: Convert to nu, and apply anomaly on top of nu_base (or amplify Vp/Vs by a power law)
+    if scaling == 'anomaly':
+        nu_anomaly = nu_of_r(r_at_dofs) - nu_of_r(r_1d_at_dofs)
+        nu_at_dofs = nu_base + contrast_factor * nu_anomaly
+        r_out = r_at_dofs
+    elif scaling == 'powerlaw':
+        r_new = r_1d_at_dofs * (r_at_dofs / r_1d_at_dofs)**contrast_factor
+        nu_at_dofs = nu_of_r(r_new)
+        nu_anomaly = nu_at_dofs - nu_of_r(r_1d_at_dofs)
+        r_out = r_new
+    else:
+        raise ValueError(f"Unknown scaling '{scaling}', use 'anomaly' or 'powerlaw'")
+    nu_raw = nu_at_dofs.copy()
+
+    # Step 6: optional clipping
+    if clip is not None:
+        lo, hi = clip
+        n_lo, n_hi = np.sum(nu_at_dofs < lo), np.sum(nu_at_dofs > hi)
+        n_lo_in = np.sum(nu_at_dofs[inside_3d_dofs] < lo)
+        n_hi_in = np.sum(nu_at_dofs[inside_3d_dofs] > hi)
+        nu_at_dofs = np.clip(nu_at_dofs, lo, hi)
+
+    if np.any(nu_at_dofs <= 0.) or np.any(nu_at_dofs >= 0.5):
+        raise ValueError(f"Poisson's ratio out of (0, 0.5): {nu_at_dofs.min():.4f} to {nu_at_dofs.max():.4f}")
+
+    vpvs_function = dl.Function(V)
+    vpvs_function.vector()[:] = r_out
+    nu_function = dl.Function(V)
+    nu_function.vector()[:] = nu_at_dofs
+
+    if verbose:
+        if scaling == 'anomaly':
+            print(f"\nStep 5: nu = nu_base + contrast_factor * (nu(r) - nu(r_1d))")
+            print(f"  nu_base = {nu_base}, contrast_factor = {contrast_factor}")
+        else:
+            print(f"\nStep 5: nu = nu(r_1d * (r/r_1d)^contrast_factor)")
+            print(f"  contrast_factor = {contrast_factor} (nu_base unused)")
+            print(f"  Vp/Vs amplified  : {r_new.min():.4f} to {r_new.max():.4f}")
+        print(f"  Vp/Vs            : {r_at_dofs.min():.4f} to {r_at_dofs.max():.4f}")
+        print(f"  1D ref nu(r_1d)  : {nu_of_r(r_1d_at_dofs).min():.4f} to {nu_of_r(r_1d_at_dofs).max():.4f}")
+        print(f"  nu anomaly       : {nu_anomaly.min():.4f} to {nu_anomaly.max():.4f}")
+        print(f"  nu before clip   : {nu_raw.min():.4f} to {nu_raw.max():.4f}")
+        if clip is not None:
+            print(f"\nStep 6: clip nu to [{lo}, {hi}]")
+            print(f"  DOFs below {lo}: {n_lo} ({100*n_lo/n_dofs:.3f}% of all, "
+                  f"{100*n_lo_in/max(n_inside_dofs, 1):.3f}% of in-hull)")
+            print(f"  DOFs above {hi}: {n_hi} ({100*n_hi/n_dofs:.3f}% of all, "
+                  f"{100*n_hi_in/max(n_inside_dofs, 1):.3f}% of in-hull)")
+        print(f"  Final nu         : {nu_at_dofs.min():.4f} to {nu_at_dofs.max():.4f}")
+        if scaling == 'anomaly':
+            print(f"  DOFs with nu != nu_base: {np.sum(nu_at_dofs != nu_base)}")
+        print("=" * 70)
+
+    return nu_function, vpvs_function
+
+
 def scale_shear_modulus_by_1d_interp(mu_func, vel1d, den1d, contrast_factor, min_mu=None, verbose=True):
     """
     Scale a shear modulus FEniCS Function by amplifying lateral anomalies

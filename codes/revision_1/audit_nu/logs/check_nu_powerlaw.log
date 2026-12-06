@@ -1,0 +1,38 @@
+  Using CG function space of degree 2
+[35s] DOFs 234885
+nu_bar = 0.269415237 (r_1D = 1.78)
+c=1.0: nu_true_  max|new - saved| = 0.000e+00  (coords differ by 0.0e+00)
+c=1.0: vpvs_true_  max|new - saved| = 0.000e+00  (coords differ by 0.0e+00)
+c=2.5: nu_true_  max|new - saved| = 0.000e+00  (coords differ by 0.0e+00)
+c=2.5: vpvs_true_  max|new - saved| = 0.000e+00  (coords differ by 0.0e+00)
+======================================================================
+Poisson's Ratio Processing (Convex Hull Method)
+======================================================================
+
+Step 1: Data cleaning
+  3D model: 5054 points
+  1D Vp/Vs: 14 layers
+
+Step 4: Classify DOFs using convex hull
+  Function space has 234885 DOFs
+  DOFs inside convex hull: 186086 (79.2%)
+
+Step 5: nu = nu(r_1d * (r/r_1d)^contrast_factor)
+  contrast_factor = 2.5 (nu_base unused)
+  Vp/Vs amplified  : 1.4158 to 2.0945
+  Vp/Vs            : 1.6242 to 1.8997
+  1D ref nu(r_1d)  : 0.2694 to 0.2694
+  nu anomaly       : -0.2672 to 0.0830
+  nu before clip   : 0.0022 to 0.3524
+
+Step 6: clip nu to [0.05, 0.45]
+  DOFs below 0.05: 9 (0.004% of all, 0.005% of in-hull)
+  DOFs above 0.45: 0 (0.000% of all, 0.000% of in-hull)
+  Final nu         : 0.0500 to 0.3524
+======================================================================
+DOFs with nu != nu_bar: 51226 (21.8%)
+max |nu - nu_bar| over DOFs where r' == r_1D: 3.886e-16
+DOFs sitting on the clip bounds (0.05, 0.45): (9, 0)
+station volume DOFs: 71586; nu mean 0.2635, std 0.0243, min 0.0500, max 0.3489; perturbed 58.2%
+[136s] done
+exit 0

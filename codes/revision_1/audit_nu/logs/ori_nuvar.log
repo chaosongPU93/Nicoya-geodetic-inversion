@@ -1,0 +1,9 @@
+[    0.0s | peak RSS    0.2 GB] variant ori_nuvar, threads 8
+  Using CG function space of degree 2
+[   68.5s | peak RSS    0.3 GB] nu field: 0.1754 to 0.2889
+[   68.5s | peak RSS    0.3 GB] mu 19.80-87.89 GPa
+[  180.4s | peak RSS   25.0 GB] state dofs 12867732, slip dofs 64042
+[  180.4s | peak RSS   25.0 GB] slip |max| = 0.07302 m/yr
+[  394.3s | peak RSS   41.7 GB] assembled
+[ 1757.4s | peak RSS  257.0 GB] solved
+[ 1757.6s | peak RSS  257.0 GB] done; max |u| = 0.02262 m/yr
