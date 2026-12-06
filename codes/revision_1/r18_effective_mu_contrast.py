@@ -1,4 +1,4 @@
-# R1.8: effective shear-modulus contrast across the plate interface within the station footprint
+# Effective shear-modulus contrast across the plate interface within the station footprint
 # for the slab/wedge, 1D, Orig. 3D (x1.0) and amplified 3D (x2.5) models on mesh nicoyaCKden_une_sm.
 # Upper plate = subdomain blockright (9), subducting slab = blockleft (8), as in K_2LAYER of the synthetic scripts.
 import sys, os

@@ -1,4 +1,4 @@
-# R2.3 accuracy check of the sentence "Slab2.0 lies deeper than the Kyriakopoulos et al. (2015) interface beneath the GNSS network, by about 7 km on average
+# Accuracy check of the sentence "Slab2.0 lies deeper than the Kyriakopoulos et al. (2015) interface beneath the GNSS network, by about 7 km on average
 # where the latter is at 10-25 km depth": independent of the mesh vertices (which are not uniformly distributed on the interface), the two published
 # depth grids are sampled on a regular lon/lat grid (area-weighted by cos(lat)) inside the convex hull of the 43 GNSS stations.
 import numpy as np, pandas as pd, pygmt

@@ -1,4 +1,4 @@
-"""R2.2: metrics of the Poisson's-ratio tests, for Table 1 / Table S1 rows and the response.
+"""Metrics of the Poisson's-ratio tests, for Table 1 / Table S1 rows.
 Locking ratio = |s| / sqrt(78.5^2 + 16^2) over all fault nodes (as in plt_slip_inv_hetmu_nicoyaCK_locking_both.ipynb).
 Table 1 / S1 convention in the submitted MS: percentages are computed from values ROUNDED to 2 decimals (peaks 0.96, 0.94, ...);
 this script reports both that convention ('rounded') and unrounded values.
@@ -18,7 +18,7 @@ models = {                      # label: (tag, mu family)
     "H, nubar":       "mul40u40_nu0.269",
     "3D, nubar":      amp + "_nu0.269",
     "3D, nu(Vp/Vs)":  amp + "_nuVpVsPL",
-    "H, nu(Vp/Vs)":   "mul40u40_nuVpVsPL",      # run 4 (reply to T. Becker): homogeneous mu, amplified variable nu
+    "H, nu(Vp/Vs)":   "mul40u40_nuVpVsPL",      # run 4: homogeneous mu, amplified variable nu
 }
 import os
 models = {k: t for k, t in models.items() if os.path.exists(f"{rst}m_s_fault_{M}{b}{t}.txt")}     # skip runs not finished yet

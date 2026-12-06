@@ -1,6 +1,6 @@
-# R1.6 / R2.3: Figure 2 of the manuscript (cell 44 of plt_mu_slices_CG2.ipynb) with
-#   (R1.6) the Panel-B extent rectangle in panel (a) in different colors, and
-#   (R2.3) the Slab2.0 interface added to panel (b) next to the Kyriakopoulos et al. interface (distinct line style + legend).
+# Figure 2 of the manuscript (cell 44 of plt_mu_slices_CG2.ipynb) with
+#   (1) the Panel-B extent rectangle in panel (a) in different colors, and
+#   (2) the Slab2.0 interface added to panel (b) next to the Kyriakopoulos et al. interface (distinct line style + legend).
 # The notebook's setup cells are executed unchanged; cell 44 is re-executed once per variant with only these substitutions:
 #   - the rectangle pen,
 #   - the Slab2.0 line + a legend in panel (b) (variants with SLAB2=True),
@@ -89,8 +89,8 @@ mode = sys.argv[1] if len(sys.argv) > 1 else "all"
 if mode == "meshpen":     # which mesh edge pen reproduces the submitted Figure 2a?
     for nm, ep in (("base_gray35", "0.12p,gray35"), ("base_black012", "0.12p,black"), ("base_black025", "0.25p,black")):
         run_variant(nm, "0.8p,chartreuse,-.", False, dpi=600, elem_pen=ep)
-elif mode == "final":     # chosen by Chao: solid gold rectangle (R1.6) + black dashed Slab2.0 line (R2.3); same base as the submitted figure
-    # final (Chao, 2026-11-01): contour labels in (c) + the Slab2.0 -20 km contour only; the other variants were for comparison ("annot", "annot_slab2")
+elif mode == "final":     # solid gold rectangle + black dashed Slab2.0 line; same base as the submitted figure
+    # final: contour labels in (c) + the Slab2.0 -20 km contour only; the other variants were for comparison ("annot", "annot_slab2")
     for nm, ct in (("final", "annot_slab20"),):
         run_variant(nm, "1.5p,gold", True, slab2_pen="1.5p,black,8_4:0", dpi=600, elem_pen="0.12p,black", cont=ct)  # 8 pt dash / 4 pt gap = the white 1p "--" line of panel (b); a "-" at 1.5p would be 12/6 pt
 else:

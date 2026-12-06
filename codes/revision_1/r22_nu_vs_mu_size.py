@@ -1,4 +1,4 @@
-"""R2.2 (reply to T. Becker): why is the Poisson's ratio effect small compared with the shear modulus effect?
+"""Why is the Poisson's ratio effect small compared with the shear modulus effect?
 No PDE solve. Uses the DeShon et al. (2006) tomography nodes (mesh independent, z <= 0 as in the inversions) and compares, in the
 volume that the stations sample (nodes within R_STA of a station, depth <= Z_MAX), the size, sign mix and spatial scale of
   (a) the shear-modulus anomaly dln(mu), original (x1) and amplified (x2.5, linear in the mu anomaly as scale_shear_modulus_by_1d),

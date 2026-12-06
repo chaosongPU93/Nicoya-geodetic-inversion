@@ -1,4 +1,4 @@
-# R1.7: forward surface displacements for the slab/wedge (S) and amplified 3D models, and their difference (3D - S),
+# Forward surface displacements for the slab/wedge (S) and amplified 3D models, and their difference (3D - S),
 # for the prescribed back-slip on the irregular interface of Figure 3 (stripes, az 33.5, ms 0.08, consistent forward).
 # Setup cells (1, 2, 4-8, 10, 11, 13, 14, 16) are copied from plt_syn_slip_az_consistfwd_nicoyaCK_locking.ipynb
 # (the notebook that produced Figure 3); only the plotting function at the end is new.
@@ -73,7 +73,7 @@ mesh = meshio.read(datadir + mesh_file)
 points = mesh.points  # shape (n_points, 3)
 df_plate = pd.DataFrame(points, columns=["x", "y", "z"])
 # define the centroid of relative coordinates that is consistent with mesh
-lon0, lat0 = -84, 7     # from Christos's email
+lon0, lat0 = -84, 7     # reference point (center of projection)
 # convert to relative locations in meters, and then rotate
 rot = 45  # rotation angle in degrees, positive is CCW
 df_plate['lon'], df_plate['lat'] = utp.ckm2LLd(df_plate['x'], df_plate['y'], lon0, lat0, -rot)
@@ -409,7 +409,7 @@ print(het3d_str)
 
 # ---- notebook cell 7
 # Define the reference point (center of the projection)
-lon0, lat0 = -84, 7     # from Christos's email
+lon0, lat0 = -84, 7     # reference point (center of projection)
 rot = 45                # rotation angle in degrees, positive is CCW
 x0, y0 = 130e3, 350e3   # offset in m (matches mesh)
 

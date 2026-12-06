@@ -29,7 +29,7 @@
 # 
 
 # %%
-# limit the number of threads on clusters, by Chao, 02/06/2025
+# limit the number of threads on clusters
 import sys, os
 os.environ['OMP_NUM_THREADS'] = '10'
 os.environ['OPENBLAS_NUM_THREADS'] = '10'

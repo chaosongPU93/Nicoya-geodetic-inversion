@@ -11,7 +11,7 @@
 
 
 # %%
-# limit the number of threads on clusters, by Chao, 02/06/2025
+# limit the number of threads on clusters
 import sys, os
 os.environ['OMP_NUM_THREADS'] = '5'
 os.environ['OPENBLAS_NUM_THREADS'] = '5'
@@ -65,7 +65,7 @@ data = pd.read_csv(datadir + obs_disp_name, sep=",", skiprows=1, \
                           'vx_std_Car', 'vy_std_Car', 'vz_std_Car'])
 
 # define the centroid of relative coordinates, must be consistent with the mesh!
-lon0, lat0 = -84, 7     # from Christos's email
+lon0, lat0 = -84, 7     # reference point (center of projection)
 # print(lon0, lat0)
 
 # convert to relative locations in meters, and then rotate
@@ -2492,7 +2492,7 @@ rho_s = 1e9
 if BOUNDED:
     # gammas_s = [2.5e1]
     # gammas_s = [2e0, 4e0, 8e0, 1e1, 2e1, 4e1, 8e1, 1e2, 1e3]
-    # gammas_s = [1e-1, 1e0, 1e1, 2e1, 3e1, 1e2, 3e2, 1e3, 1e4]   # suggested by chatGPT
+    # gammas_s = [1e-1, 1e0, 1e1, 2e1, 3e1, 1e2, 3e2, 1e3, 1e4]
     # gammas_s = [5e1, 1e2, 2e2, 8e1]
     gammas_s = [3e1, 2e1, 4e1, 1e1, 5e1]
 

@@ -9,7 +9,7 @@
 # * This version adds noise to the synthetic data, either same random noise with a standard deviation for all stations, or use the exact STD of the real data. Correspondingly, the inversion would be revised accordingly
 
 # %%
-# limit the number of threads on clusters, by Chao, 02/06/2025
+# limit the number of threads on clusters
 import sys, os
 os.environ['OMP_NUM_THREADS'] = '10'
 os.environ['OPENBLAS_NUM_THREADS'] = '10'

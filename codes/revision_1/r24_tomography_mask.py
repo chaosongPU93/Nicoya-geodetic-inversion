@@ -1,4 +1,4 @@
-# R2.4: where is the DeShon et al. (2006) model perturbed from its 1D starting model?
+# Where is the DeShon et al. (2006) model perturbed from its 1D starting model?
 # A node is "perturbed" if Vp or Vp/Vs differs from the 1D value at the same depth by more than 0.2%.
 import pandas as pd, numpy as np
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt

@@ -5,7 +5,12 @@ incorporating heterogeneous elastic structure (shear modulus μ). The code inver
 geodetic (GNSS) observations for interseismic locking / slip-deficit rate and for
 coseismic slip, comparing homogeneous, layered (1D), and 3D μ models.
 
-This repository accompanies a manuscript in preparation.
+This repository accompanies the paper "The Role of Elastic Heterogeneity for Inferring
+Seismic-Cycle Deformation at the Nicoya Peninsula, Costa Rica" by C. Song, S. Puel, D. Liu,
+L. M. Wallace and T. W. Becker, accepted for publication in *JGR: Solid Earth*.
+
+The data, meshes and code used in the paper are archived on Zenodo (Version 1.1):
+[10.5281/zenodo.24046545](https://doi.org/10.5281/zenodo.24046545)
 
 ## Directory structure
 

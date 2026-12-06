@@ -17,7 +17,7 @@
 # * The bulk part of this code is similar to "Kano_etal2019SciRep/slip_inv_3D_GNSS_Kano2019.ipynb", but we need to modify the code so that it will take in the vertical component as well as the horizontal ones. 
 
 # %%
-# limit the number of threads on clusters, by Chao, 02/06/2025
+# limit the number of threads on clusters
 import sys, os
 os.environ['OMP_NUM_THREADS'] = '8'
 os.environ['OPENBLAS_NUM_THREADS'] = '8'

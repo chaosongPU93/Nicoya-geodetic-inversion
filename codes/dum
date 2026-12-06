@@ -1,6 +1,6 @@
 
 ######### HOW MESH 1 COORDINATES ARE CONVERTED TO LON/LAT #########
-lon0, lat0 = -84, 7      # Reference point (center of projection), from Christos's email
+lon0, lat0 = -84, 7      # Reference point (center of projection)
 rot = 45                  # Rotation angle in degrees, positive is CCW
 x0, y0 = 130e3, 350e3    # Offset for x and y coordinates in meters
 

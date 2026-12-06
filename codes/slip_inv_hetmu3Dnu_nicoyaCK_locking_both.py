@@ -32,17 +32,17 @@
 #   nu = 0.25. The same amplification factor is applied to both the mu and nu anomalies, set by the command-line argument:
 #   ``python slip_inv_hetmu3Dnu_nicoyaCK_locking_both.py 1.0`` (original 3D) or ``... 2.5`` (amplified 3D)
 #
-# * Run modes (command-line argument), following the 3-run plan agreed with T. Becker (2026-10-31), where nu_bar is
+# * Run modes (command-line argument), where nu_bar is
 #   nu(Vp/Vs = 1.78) = 0.2694 of the 1D model, and mu is unchanged from the paper:
 #   ``H_nubar``   : homogeneous mu (40 GPa) and constant nu_bar
 #   ``amp_nubar`` : amplified 3D mu (x2.5) and constant nu_bar
 #   ``amp_nuPL``  : amplified 3D mu (x2.5) and variable nu(r'), r' = r_1D (r/r_1D)^2.5, clipped to [0.05, 0.45]
-#   ``H_nuPL``    : homogeneous mu (40 GPa) and the same variable nu(r') as ``amp_nuPL`` (R2.2, reply to T. Becker 2026-11-01)
+#   ``H_nuPL``    : homogeneous mu (40 GPa) and the same variable nu(r') as ``amp_nuPL``
 #   (``1.0`` / ``2.5`` keep the earlier behaviour: nu anomaly added on top of nu = 0.25, amplified like mu)
 #
 
 # %%
-# limit the number of threads on clusters, by Chao, 02/06/2025
+# limit the number of threads on clusters
 import sys, os
 os.environ['OMP_NUM_THREADS'] = '10'
 os.environ['OPENBLAS_NUM_THREADS'] = '10'
@@ -95,7 +95,7 @@ data = pd.read_csv(datadir + obs_disp_name, sep=",", skiprows=1, \
 # print(data.tail())
 
 # define the centroid of relative coordinates, must be consistent with the mesh!
-lon0, lat0 = -84, 7     # from Christos's email
+lon0, lat0 = -84, 7     # reference point (center of projection)
 # print(lon0, lat0)
 
 # convert to relative locations in meters, and then rotate

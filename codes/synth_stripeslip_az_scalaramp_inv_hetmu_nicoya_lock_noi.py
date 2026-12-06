@@ -19,7 +19,7 @@
 # * Adds noise to synthetic data (uniform or data-std); inversion weighted accordingly.
 
 # %%
-# limit the number of threads on clusters, by Chao, 02/06/2025
+# limit the number of threads on clusters
 import sys, os
 os.environ['OMP_NUM_THREADS'] = '5'
 os.environ['OPENBLAS_NUM_THREADS'] = '5'

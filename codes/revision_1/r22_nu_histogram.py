@@ -1,4 +1,4 @@
-"""R2.2: distribution of Vp/Vs and Poisson's ratio used in the variable-nu test (amplified power-law model).
+"""Distribution of Vp/Vs and Poisson's ratio used in the variable-nu test (amplified power-law model).
 Uses the DeShon et al. (2006) tomography nodes (mesh independent), z <= 0, and the same formulas as
 utils.build_poisson_ratio_hull(scaling='powerlaw', contrast_factor=2.5, clip=(0.05, 0.45)).
 Style follows plt_1Dmodel_profile.ipynb (Figure S2).

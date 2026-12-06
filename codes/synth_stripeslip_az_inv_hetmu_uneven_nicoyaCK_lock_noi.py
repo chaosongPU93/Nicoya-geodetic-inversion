@@ -14,7 +14,7 @@
 
 
 # %%
-# limit the number of threads on clusters, by Chao, 02/06/2025
+# limit the number of threads on clusters
 import sys, os
 os.environ['OMP_NUM_THREADS'] = '5'
 os.environ['OPENBLAS_NUM_THREADS'] = '5'
@@ -68,7 +68,7 @@ data = pd.read_csv(datadir + obs_disp_name, sep=",", skiprows=1, \
                           'vx_std_Car', 'vy_std_Car', 'vz_std_Car'])
 
 # define the centroid of relative coordinates, must be consistent with the mesh!
-lon0, lat0 = -84, 7     # from Christos's email
+lon0, lat0 = -84, 7     # reference point (center of projection)
 # print(lon0, lat0)
 
 # convert to relative locations in meters, and then rotate

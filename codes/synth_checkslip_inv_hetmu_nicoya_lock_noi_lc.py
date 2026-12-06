@@ -11,7 +11,7 @@
 # * L-curve type, meant to run a few different gamma values with the same gamma/delta ratio=1e9, for 40 km slip patch size, add noise with real-data STD
 
 # %%
-# limit the number of threads on clusters, by Chao, 02/06/2025
+# limit the number of threads on clusters
 import sys, os
 os.environ['OMP_NUM_THREADS'] = '10'
 os.environ['OPENBLAS_NUM_THREADS'] = '10'

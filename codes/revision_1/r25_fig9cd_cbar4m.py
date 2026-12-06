@@ -1,6 +1,6 @@
-# Coauthor request (final round): Figure 9d (3D coseismic slip) with the same color range and ticks as Figure 9b (Kyriakopoulos and Newman, 2016):
+# Figure 9d (3D coseismic slip) with the same color range and ticks as Figure 9b (Kyriakopoulos and Newman, 2016):
 # 0-4 m, annotation and ticks every 1 m. The (c)-(d) pair is made by cell 20 of plt_slip_inv_hetmu_nicoyaCK_coseis.ipynb
-# (output nicoyaCKden_une_all_inter_and_coseis_preferred.pdf), which the author combines with panels (a)-(b) of K&N (2016) in Illustrator.
+# (output nicoyaCKden_une_all_inter_and_coseis_preferred.pdf), which is combined with panels (a)-(b) of K&N (2016) in Illustrator.
 # Setup cells of the notebook are executed unchanged; cell 20 is re-executed with only these substitutions: no fig.show(), the output path, and (mode "final")
 # maxslip 3.6 -> 4.0, the slip colorbar frame "a1f1", and "(3D)" added to both panel titles (as in the combined Figure 9).
 # Run from codes/ in the fenics_pygmt environment:  python revision_1/r25_fig9cd_cbar4m.py [baseline|final]

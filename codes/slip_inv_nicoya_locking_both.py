@@ -22,7 +22,7 @@
 # * However, the interseismic coupling ratio is still computed as s_dip/V_norm, where s_dip is back normal slip rate, V_norm is the trench-normal plate convergence rate.
 
 # %%
-# limit the number of threads on clusters, by Chao, 02/06/2025
+# limit the number of threads on clusters
 import sys, os
 os.environ['OMP_NUM_THREADS'] = '10'
 os.environ['OPENBLAS_NUM_THREADS'] = '10'

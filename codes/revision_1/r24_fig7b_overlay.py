@@ -1,4 +1,4 @@
-# R2.4 (part 2): overlay the tomography-perturbed nodes on the 3D-H difference field of Fig. 7b (irregular interface).
+# Overlay the tomography-perturbed nodes on the 3D-H difference field of Fig. 7b (irregular interface).
 # Difference field = |slip|(ampl. 3D inversion) - |slip|(H inversion), synthetic data from the amplified 3D model,
 # nearest saved run to Fig. 7b (range here -0.11..0.19 vs -0.10..0.20 in the figure).
 import pandas as pd, numpy as np
@@ -55,7 +55,7 @@ for a, z in zip(ax, [13, 20]):
 plt.colorbar(sc, ax=ax[-1], label='3D - H locking ratio'); plt.tight_layout(); plt.savefig(outdir + 'r24_fig7b_overlay.png', dpi=100)
 
 
-# ---- final scope (Chao's circle, SE edge trimmed): dark-blue part of the circle, i.e. 3D-H deeper than cyan
+# ---- final scope (circle, SE edge trimmed): dark-blue part of the circle, i.e. 3D-H deeper than cyan
 def in_circ(lon, lat): return ((lon + 86.22) / 0.52)**2 + ((lat - 10.31) / 0.51)**2 <= 1
 from scipy.spatial import ConvexHull
 circ_sel = in_circ(loc.lon.values, loc.lat.values)
@@ -79,5 +79,5 @@ th = np.linspace(0, 2 * np.pi, 200); ax.plot(-86.22 + 0.52 * np.cos(th), 10.31 +
 pts = np.c_[loc.lon[sel], loc.lat[sel]]; h = ConvexHull(pts); hp = np.r_[h.vertices, h.vertices[0]]
 ax.plot(pts[hp, 0], pts[hp, 1], 'g-', lw=2.5, label='target: circle & 3D-H >= 0.10')
 ax.set_xlim(-87.2, -84.4); ax.set_ylim(8.75, 11.25); ax.set_aspect(1 / np.cos(np.radians(10.0)))  # map view: 1 deg lon = cos(lat) deg lat
-ax.legend(loc='lower right', fontsize=8); ax.set_title('Target region for the R2.4 check')
+ax.legend(loc='lower right', fontsize=8); ax.set_title('Target region of the tomography check')
 plt.colorbar(sc, label='3D - H locking ratio'); plt.tight_layout(); plt.savefig(outdir + 'r24_scope_compare.png', dpi=100)

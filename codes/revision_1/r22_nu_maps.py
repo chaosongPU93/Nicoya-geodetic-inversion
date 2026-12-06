@@ -1,5 +1,5 @@
-"""R2.2 (reply to T. Becker): map view of the Poisson's ratio anomaly used in the amplified variable-nu tests, next to the
-shear-modulus anomaly of the amplified 3D model, at the same depths (rebuttal figures; not for the manuscript).
+"""Map view of the Poisson's ratio anomaly used in the amplified variable-nu tests, next to the
+shear-modulus anomaly of the amplified 3D model, at the same depths (supplementary check; not in the manuscript).
 Style follows plt_mu_slices_CG2.ipynb (plot_horizontal_slices_pygmt: 'roma', 0.02 deg blockmedian + surface, scalar 1D reference at the query depth,
 coast, trench, plate-interface depth contours). Fields are the saved CG2 DOF values on the inversion mesh (rst_locking/*_dofs.h5), so the maps show
 exactly what entered the PDE. Outside the tomography hull the anomalies are zero by construction (nu = nu_bar, mu = mu_1D).
